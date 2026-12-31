@@ -1,0 +1,211 @@
+# Framework Definition
+
+**Status:** Initial architectural definition  
+**Applies to:** Agentic Engineering Framework  
+**Design authority:** [Agentic-Framework-Development](https://github.com/delaostia121/Agentic-Framework-Development), especially its [Established Design Decisions](https://github.com/delaostia121/Agentic-Framework-Development/blob/main/docs/ESTABLISHED-DESIGN-DECISIONS.md).
+
+This document defines the purpose, scope, conceptual model, boundaries, and high-level architecture of the Agentic Engineering Framework. It is an architectural baseline, not a complete implementation specification. Detailed contracts, schemas, validation rules, and operational procedures will be defined in dedicated specifications.
+
+If this document conflicts with a more recent explicit decision by the project owner, the newer decision takes precedence. The discrepancy must be surfaced and the relevant records reconciled; agents must not silently choose an interpretation.
+
+## 1. Purpose
+
+The Agentic Engineering Framework is a reusable, agent-independent system for governing and supporting AI-assisted software engineering across multiple projects.
+
+It provides a common engineering foundation that an AI agent can follow regardless of the agent platform being used. It is intended to make engineering work more consistent, traceable, verifiable, maintainable, and transferable between agents and sessions without forcing every project to use the same architecture or development methodology.
+
+The framework is intended to provide:
+
+- Governance and operating rules that define how agents conduct engineering work.
+- Shared engineering standards, terminology, and contracts.
+- Reusable engineering knowledge explaining concepts, principles, and trade-offs.
+- Skills that guide agents through specific engineering tasks.
+- Workflows that coordinate skills and activities across a development process.
+- Agent adapters that expose framework capabilities through platform-specific mechanisms.
+- Specifications, templates, manifests, and validation mechanisms that make framework behavior explicit and testable.
+
+Claude Code is the initial development environment. Portability to Codex and other agent platforms is a foundational requirement, not a later redesign objective.
+
+## 2. Scope and non-goals
+
+### In scope
+
+The framework governs and supports the engineering process around software projects. Its scope includes:
+
+- Agent authority, responsibilities, and conflict resolution.
+- Engineering quality and verification expectations.
+- Requirements, specifications, traceability, and implementation planning.
+- Reusable design and architecture knowledge.
+- Task-oriented skills and coordinated workflows.
+- Agent-platform integration and capability discovery.
+- Versioning, compatibility, extension, and distribution contracts.
+- Progress tracking, continuity, and handoff practices.
+
+### Out of scope
+
+The framework is not:
+
+- A software product or application runtime.
+- A replacement for the consuming project's own requirements, architecture, or technical decisions.
+- A mandate to use one programming language, technology stack, architecture, or methodology.
+- A requirement to apply every available engineering practice to every task.
+- A platform-specific prompt collection tied exclusively to Claude Code or another agent.
+- A repository for the consuming project's source code, project state, or project-specific documentation.
+
+The first consuming project may be used to validate the framework, but its particular requirements and architectural choices must not become universal framework rules merely because it is the first consumer.
+
+## 3. Foundational principles
+
+1. **Clear authority:** agents and framework components operate under an explicit hierarchy.
+2. **Separation of concerns:** the stable core is separated from optional capabilities and platform-specific integrations.
+3. **Modularity:** capabilities are independently understandable and, where practical, independently selectable or installable.
+4. **Portability:** canonical rules and capabilities do not depend on one agent platform.
+5. **Controlled evolution:** changes are versioned, compatibility is explicit, and migrations are deliberate.
+6. **Project independence:** consuming projects own their context, requirements, decisions, configuration, and operational state.
+7. **Practical engineering:** practices are applied when they provide value; rigor must not become unnecessary ceremony.
+8. **Extensibility:** modules, profiles, adapters, and future variations can evolve around stable core contracts.
+9. **Traceability and continuity:** important requirements and decisions connect to implementation, verification, progress, and handoffs.
+10. **Evidence-based reporting:** agents distinguish verified facts from assumptions and never claim unperformed or unsuccessful verification as successful.
+
+## 4. Conceptual model
+
+The framework separates the following concepts:
+
+| Concept | Responsibility |
+|---|---|
+| Core | Stable governance, mandatory requirements, shared contracts, and extension rules |
+| Standards | Common engineering expectations, terminology, interfaces, and quality criteria |
+| Knowledge | Explains engineering concepts, principles, reasoning, and trade-offs |
+| Skills | Teaches an agent how to perform a defined task |
+| Workflows | Coordinates skills and activities across a larger process |
+| Modules | Packages optional or specialized engineering capabilities |
+| Profiles | Selects and configures a set of capabilities for an operating style or project need |
+| Adapters | Exposes canonical framework behavior through an agent platform's supported mechanisms |
+| Consuming-project configuration | Supplies project-specific context, requirements, constraints, and decisions |
+
+These concepts are related but not interchangeable. In particular, a skill is not itself a governance authority, a workflow does not override the core, and an adapter translates framework behavior rather than defining a competing policy.
+
+## 5. Authority hierarchy
+
+The framework uses the following proposed and established hierarchy, from highest to lowest authority:
+
+1. **Framework Core Constitution** — fundamental governance, mandatory agent operating rules, safety, evidence, verification, authority, and conflict-resolution requirements.
+2. **Core Engineering Standards** — shared terminology, interfaces, quality requirements, conventions, and compatibility contracts.
+3. **Modules and Engineering Practices** — optional or specialized capabilities such as Clean Architecture, DDD, SOLID, TDD, testing, refactoring, and their associated skills and workflows.
+4. **Agent Adapters** — platform-specific translations and integrations for Claude Code, Codex, and other environments.
+5. **Consuming Project Configuration** — project requirements, architecture decisions, constraints, and additional project instructions.
+
+This is an authority hierarchy, not necessarily an execution sequence.
+
+### Conflict-resolution principles
+
+- Higher-authority requirements take precedence over lower-authority instructions.
+- No skill, workflow, module, adapter, or agent can grant itself higher authority.
+- An adapter must preserve the meaning and force of canonical framework requirements; it must not weaken or silently reinterpret them.
+- A consuming project may add constraints and stronger requirements, but may not silently remove mandatory core protections.
+- Conflicts must be identified and surfaced rather than resolved through arbitrary interpretation.
+- Material conflicts at the same authority level require clarification from the appropriate decision owner.
+- Canonical authority rules must be defined centrally and referenced by other components rather than copied inconsistently.
+
+The detailed constitution and exact precedence mechanics are not yet fully specified. This document does not invent those missing mechanics.
+
+## 6. Core and extension boundaries
+
+### Core
+
+The core is the smallest stable foundation required by every conforming framework implementation. It is expected to contain:
+
+- The framework constitution and authority rules.
+- Mandatory agent operating requirements.
+- Shared terminology and foundational contracts.
+- Core engineering standards that apply universally.
+- Framework versioning and compatibility rules.
+- Extension, module, and adapter contracts.
+
+The core must not depend on optional modules or agent platforms. Core governance must remain usable even when no optional engineering module is installed.
+
+### Modules
+
+Modules package optional or specialized capabilities. Examples may include software design, architecture, testing, documentation engineering, and development practices.
+
+Modules depend on core contracts; core must not depend on individual modules. Removing an optional module must not break core governance or unrelated capabilities. Independent selection and installation are desired, but the packaging and dependency mechanisms remain to be specified.
+
+### Profiles
+
+A profile selects and configures a collection of modules and practices for an operating style or project need. Potential examples include Minimal, General Software Engineering, Strict Architecture, and Experimental Development. These are examples, not finalized profiles.
+
+A profile may impose stronger requirements than the core, but it cannot override mandatory core governance. The profile schema and composition rules remain open.
+
+### Agent adapters
+
+Adapters expose canonical framework capabilities through platform-compatible instruction files, skill discovery, commands, hooks, or other integration mechanisms. Claude Code is the first target; Codex and a generic adapter are anticipated.
+
+The framework must not assume all platforms discover the same files or support the same features. Adapter-specific mechanisms must remain outside the platform-independent core, and adapters must preserve canonical semantics.
+
+## 7. Knowledge, skills, and workflows
+
+- **Knowledge** explains what a concept is, why it matters, when it applies, and its trade-offs.
+- **Skills** provide an actionable procedure for an agent to perform a bounded task, including inputs, constraints, outputs, and verification.
+- **Workflows** coordinate multiple activities or skills across a larger engineering process.
+
+Skills should use progressive disclosure: an agent loads the relevant skill and references when needed rather than loading the entire framework for every task. A common skill specification and discovery contract will be defined separately.
+
+## 8. Consuming-project boundary and distribution
+
+The framework is maintained in its own repository and is intended to be distributed through a template-plus-Git-submodule approach.
+
+The standard mount location in a consuming project is:
+
+`.agents/framework/`
+
+Project-specific configuration and operational state must remain outside the framework submodule. This includes, as applicable:
+
+- Project context, requirements, constraints, and architecture decisions.
+- Project-specific configuration and selected profile.
+- Implementation plans and current progress.
+- Session logs, blockers, and handoff records.
+
+A consuming project may add stricter requirements and select optional capabilities, subject to the framework's authority hierarchy. It must not modify the framework submodule as a substitute for recording project-specific configuration.
+
+## 9. Versioning and compatibility
+
+The framework follows Semantic Versioning:
+
+`MAJOR.MINOR.PATCH`
+
+- **MAJOR** indicates breaking changes to core contracts, governance, or compatibility expectations.
+- **MINOR** indicates backward-compatible functionality or capability additions.
+- **PATCH** indicates backward-compatible corrections that do not change public interfaces or expected behavior.
+
+Framework, module, and adapter compatibility must be explicit. Modules may declare supported framework version ranges. Exact manifest schemas, compatibility semantics, deprecation rules, and migration procedures will be defined in a dedicated specification.
+
+## 10. Engineering process and continuity
+
+The intended engineering lifecycle is:
+
+1. Define or clarify the project and task requirements.
+2. Produce or update the relevant technical specification.
+3. Plan the implementation and verification.
+4. Implement the change.
+5. Verify the result against requirements and applicable standards.
+6. Record the outcome and hand off remaining work where necessary.
+
+Work status should reflect actual evidence. Implementation is not complete merely because code has been written. Failed verification returns work to an active state; blockers and limitations must remain visible.
+
+Documentation is maintained alongside implementation. After each meaningful development task or milestone, update relevant specifications and progress records. Record approved design changes, material assumptions, blockers, changed artifacts, and verification results. Keep handoff information current enough for another agent or session to resume. Do not mark work complete unless implementation and verification support that status.
+
+## 11. Specifications to follow
+
+This definition establishes the architectural baseline. It is expected to be expanded through dedicated specifications, including:
+
+- Core constitution and authority/conflict resolution.
+- Core mandatory operating requirements.
+- Core/module boundary and extension contracts.
+- Knowledge, skill, and workflow contracts.
+- Module and profile manifests and dependency rules.
+- Agent adapter requirements and conformance.
+- SemVer, compatibility, deprecation, and migration.
+- Validation and conformance testing.
+- Continuity, progress tracking, and handoff.
+
+These specifications should refine this definition without contradicting the established design record. Any material change to an established decision must be recorded in the Development repository.
