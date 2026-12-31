@@ -146,7 +146,22 @@ The framework must not assume all platforms discover the same files or support t
 - **Skills** provide an actionable procedure for an agent to perform a bounded task, including inputs, constraints, outputs, and verification.
 - **Workflows** coordinate multiple activities or skills across a larger engineering process.
 
-Skills use progressive disclosure: an agent loads an enabled, relevant skill and its references when needed rather than loading the entire library into context. The approved discovery direction combines automatic discovery in approved directories with explicit registration in a central registry. The registry references each skill's manifest rather than duplicating its content; profiles and consuming-project configuration determine availability, and enabled skills load on demand. Detailed registry schema, registration workflow, directory layout, and adapter mechanics remain to be specified separately.
+Skills use progressive disclosure: an agent loads an enabled, relevant skill and its references when needed rather than loading the entire library into context. The approved discovery direction combines automatic discovery in approved directories with explicit registration in a central registry. The registry references each skill's manifest rather than duplicating its content; profiles and consuming-project configuration determine availability, and enabled skills load on demand.
+
+The approved minimal YAML registry schema is:
+
+```yaml
+schema_version: "1.0"
+
+skills:
+  java-unit-testing:
+    manifest: "skills/java/testing/skill.yaml"
+    status: "active"
+```
+
+The example is illustrative, not an approved directory layout or actual registered skill. The `skills` mapping is keyed by skill ID; each entry contains only a manifest path relative to the framework root and a lifecycle status. The initial statuses are `active` and `deprecated`. Presence in the registry means registered, and the mapping key must match the referenced manifest's `id`. Registry validation checks the supported schema version, unique IDs including duplicate YAML mapping keys, manifest resolution, ID agreement, recognized status, and discovery/registry reconciliation.
+
+The registry does not duplicate manifest metadata or control project activation. The schema is approved as a design contract, but no executable registry file or runtime behavior is implemented by this document. The registry filename/location, registration workflow, discovery directory layout, maintenance and refresh/removal behavior, deprecation consequences, and adapter mechanics remain to be specified separately.
 
 ## 8. Consuming-project boundary and distribution
 
