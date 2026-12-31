@@ -161,7 +161,7 @@ skills:
 
 The example is illustrative, not an approved directory layout or actual registered skill. The `skills` mapping is keyed by skill ID; each entry contains only a manifest path relative to the framework root and a lifecycle status. The initial statuses are `active` and `deprecated`. Presence in the registry means registered, and the mapping key must match the referenced manifest's `id`. Registry validation checks the supported schema version, unique IDs including duplicate YAML mapping keys, manifest resolution, ID agreement, recognized status, and discovery/registry reconciliation.
 
-The registry does not duplicate manifest metadata or control project activation. The schema is approved as a design contract, but no executable registry file or runtime behavior is implemented by this document. The registry filename/location, registration workflow, discovery directory layout, maintenance and refresh/removal behavior, deprecation consequences, and adapter mechanics remain to be specified separately.
+The registry does not duplicate manifest metadata or control project activation. The schema is approved as a design contract, but no executable registry file or runtime behavior is implemented by this document. The registry file location is approved as `registry/skills.yaml` in a dedicated directory at the framework root. The registration workflow, skill discovery directory layout, maintenance and refresh/removal behavior, deprecation consequences, and adapter mechanics remain to be specified separately. This does not finalize the skill-library folder taxonomy or controlled tag vocabulary.
 
 ## 8. Consuming-project boundary and distribution
 
@@ -222,3 +222,13 @@ This definition establishes the architectural baseline. It is expected to be exp
 - Continuity, progress tracking, and handoff.
 
 These specifications should refine this definition without contradicting the established design record. Any material change to an established decision must be recorded in the Development repository.
+
+
+
+## Central skill registry location
+
+The approved registry path is `registry/skills.yaml`, in a dedicated `registry/` directory at the framework root. This separates the central inventory from skill content and skill discovery directories. Registry manifest references are relative to the framework root.
+
+The hybrid skill organization remains in effect: tags provide multi-dimensional classification, folders provide physical organization, modules group related capabilities, profiles/project configuration determine availability, and enabled skills load on demand. The full skill-folder taxonomy and controlled tag vocabulary remain to be specified.
+
+This path decision does not create the registry file or implement discovery/loading behavior.
