@@ -28,6 +28,10 @@ If implementation content conflicts with an established design decision, do not 
 
 This repository is licensed under the **Apache License, Version 2.0**. See [LICENSE](LICENSE) and the [Apache-2.0 license text](https://www.apache.org/licenses/LICENSE-2.0).
 
+## Architectural baseline
+
+The initial [`FRAMEWORK.md`](FRAMEWORK.md) defines the framework's purpose, scope, conceptual model, authority hierarchy, core and extension boundaries, consuming-project boundary, versioning direction, and continuity expectations. It is an initial architectural definition; detailed specifications remain to be written and reviewed.
+
 ## Project status
 
 This repository is the implementation home; the design record describes the approved direction and remaining open decisions. Do not infer that a proposed directory layout, module, skill, workflow, or specification exists until it is actually present and verified.
