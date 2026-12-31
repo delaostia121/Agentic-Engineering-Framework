@@ -13,7 +13,7 @@ This project currently uses exactly two canonical repositories:
 
 Design and governance decisions belong in the Development repository. Approved framework artifacts belong here: the core, modules, knowledge resources, skills, workflows, agent adapters, specifications, templates, manifests, and validation assets.
 
-If implementation content conflicts with an established design decision, do not silently choose an interpretation. Identify the discrepancy, follow the owner's latest explicit decision, and reconcile the design record and implementation deliberately. Do not assume any other repository is part of this project unless the owner explicitly introduces it.
+If implementation content conflicts with an established design decision, do not silently choose an interpretation. Identify the discrepancy, follow the owner's latest explicit decision, and reconcile the design record and implementation deliberately. Periodically compare this repository's architecture documents and artifacts with the Development repository's approved decisions, especially after meaningful design milestones or structural changes. Report discrepancies and distinguish stale documentation from actual implementation defects. Do not assume any other repository is part of this project unless the owner explicitly introduces it.
 
 ## Design principles
 
