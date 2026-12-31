@@ -113,16 +113,14 @@ The detailed constitution and exact precedence mechanics are not yet fully speci
 
 ### Core
 
-The core is the smallest stable foundation required by every conforming framework implementation. It is expected to contain:
+The Core is the smallest stable foundation required by every conforming framework implementation. Its responsibilities are deliberately limited to four foundational areas:
 
-- The framework constitution and authority rules.
-- Mandatory agent operating requirements.
-- Shared terminology and foundational contracts.
-- Core engineering standards that apply universally.
-- Framework versioning and compatibility rules.
-- Extension, module, and adapter contracts.
+1. **Authority:** define who or what may issue instructions and make decisions.
+2. **Mandatory agent operating contracts:** define the behavior and interaction requirements every agent using the framework must follow.
+3. **Safety and integrity:** establish protections that modules, skills, workflows, adapters, and project instructions cannot bypass.
+4. **Extension contracts:** define how modules and adapters integrate without compromising Core authority or protections.
 
-The core must not depend on optional modules or agent platforms. Core governance must remain usable even when no optional engineering module is installed.
+The Core must not absorb complete engineering methodologies, specialized practices, or project-specific workflows. Those belong in Engineering Standards, optional Modules and Practices, or other appropriate extensions. The Core must remain independent of optional modules and agent platforms. Core governance must remain usable even when no optional engineering module is installed.
 
 ### Modules
 
@@ -148,7 +146,7 @@ The framework must not assume all platforms discover the same files or support t
 - **Skills** provide an actionable procedure for an agent to perform a bounded task, including inputs, constraints, outputs, and verification.
 - **Workflows** coordinate multiple activities or skills across a larger engineering process.
 
-Skills should use progressive disclosure: an agent loads the relevant skill and references when needed rather than loading the entire framework for every task. A common skill specification and discovery contract will be defined separately.
+Skills use progressive disclosure: an agent loads an enabled, relevant skill and its references when needed rather than loading the entire library into context. The approved discovery direction combines automatic discovery in approved directories with explicit registration in a central registry. The registry references each skill's manifest rather than duplicating its content; profiles and consuming-project configuration determine availability, and enabled skills load on demand. Detailed registry schema, registration workflow, directory layout, and adapter mechanics remain to be specified separately.
 
 ## 8. Consuming-project boundary and distribution
 
