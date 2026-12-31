@@ -146,7 +146,7 @@ The framework must not assume all platforms discover the same files or support t
 - **Skills** provide an actionable procedure for an agent to perform a bounded task, including inputs, constraints, outputs, and verification.
 - **Workflows** coordinate multiple activities or skills across a larger engineering process.
 
-Skills use progressive disclosure: an agent loads an enabled, relevant skill and its references when needed rather than loading the entire library into context. The approved discovery direction combines automatic discovery in approved directories with explicit registration in a central registry. The registry references each skill's manifest rather than duplicating its content; profiles and consuming-project configuration determine availability, and enabled skills load on demand.
+Skills use progressive disclosure: an agent loads an enabled, relevant skill and its references when needed rather than loading the entire library into context. The approved discovery direction combines automatic discovery with explicit central registration. Discovery recursively searches only beneath explicitly approved skill discovery roots for `skill.yaml` manifests; nested skill directories do not need separate discovery-root registration. Directories outside approved roots, including `registry/`, are not scanned unless separately approved as roots. Discovery identifies candidates only; validation, registration, project activation, and on-demand loading remain distinct stages. The registry references each skill's manifest rather than duplicating its content; profiles and consuming-project configuration determine availability, and enabled skills load on demand.
 
 The approved minimal YAML registry schema is:
 
@@ -161,7 +161,7 @@ skills:
 
 The example is illustrative, not an approved directory layout or actual registered skill. The `skills` mapping is keyed by skill ID; each entry contains only a manifest path relative to the framework root and a lifecycle status. The initial statuses are `active` and `deprecated`. Presence in the registry means registered, and the mapping key must match the referenced manifest's `id`. Registry validation checks the supported schema version, unique IDs including duplicate YAML mapping keys, manifest resolution, ID agreement, recognized status, and discovery/registry reconciliation.
 
-The registry does not duplicate manifest metadata or control project activation. The schema is approved as a design contract, but no executable registry file or runtime behavior is implemented by this document. The registry file location is approved as `registry/skills.yaml` in a dedicated directory at the framework root. The registration workflow, skill discovery directory layout, maintenance and refresh/removal behavior, deprecation consequences, and adapter mechanics remain to be specified separately. This does not finalize the skill-library folder taxonomy or controlled tag vocabulary.
+The registry does not duplicate manifest metadata or control project activation. The schema is approved as a design contract, but no executable registry file or runtime behavior is implemented by this document. The registry file location is approved as `registry/skills.yaml` in a dedicated directory at the framework root. Recursive discovery within explicitly approved roots is also approved; the exact root paths and complete skill-folder taxonomy remain open. The registration workflow, registry maintenance and refresh/removal behavior, deprecation consequences, controlled tag vocabulary, and adapter mechanics remain to be specified separately.
 
 ## 8. Consuming-project boundary and distribution
 
@@ -229,6 +229,6 @@ These specifications should refine this definition without contradicting the est
 
 The approved registry path is `registry/skills.yaml`, in a dedicated `registry/` directory at the framework root. This separates the central inventory from skill content and skill discovery directories. Registry manifest references are relative to the framework root.
 
-The hybrid skill organization remains in effect: tags provide multi-dimensional classification, folders provide physical organization, modules group related capabilities, profiles/project configuration determine availability, and enabled skills load on demand. The full skill-folder taxonomy and controlled tag vocabulary remain to be specified.
+The hybrid skill organization remains in effect: tags provide multi-dimensional classification, folders provide physical organization, modules group related capabilities, profiles/project configuration determine availability, and enabled skills load on demand. Discovery recursively searches beneath explicitly approved skill roots; nested skill directories do not need separate root registration. The exact root paths, full skill-folder taxonomy, and controlled tag vocabulary remain to be specified.
 
 This path decision does not create the registry file or implement discovery/loading behavior.
