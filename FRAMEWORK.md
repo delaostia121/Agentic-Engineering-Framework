@@ -115,6 +115,9 @@ Lower-authority layers may strengthen restrictions but cannot weaken, disable, o
 
 Higher precedence does not by itself authorize execution. Every operation remains subject to task authorization, permission boundaries, risk classification, and execution controls.
 
+For a controlled exception to an eligible restriction, the approved minimum human-approval count is one authorized approver for operational risk Levels 1–2, two independent approvers for Level 3, and three independent approvers with unanimous agreement for Level 4. Approvers must be distinct, independently authenticated people and must approve the same request; the requester cannot approve their own request, and material scope changes require renewed approval. The project owner retains a veto where project governance reserves that authority, but cannot replace required independent approvals. The mapping between these operational risk levels and the separate constitutional protection classes and earlier three-tier Level 2 exception assessment remains unresolved and must be settled before implementation.
+
+
 ### Conflict-resolution principles
 
 - Higher-authority requirements take precedence over lower-authority instructions.
