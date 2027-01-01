@@ -165,6 +165,20 @@ The example is illustrative, not an approved directory layout or actual register
 
 The registry does not duplicate manifest metadata or control project activation. The schema is approved as a design contract, but no executable registry file or runtime behavior is implemented by this document. The registry file location is approved as `registry/skills.yaml` in a dedicated directory at the framework root. Recursive discovery within explicitly approved roots is also approved; the exact root paths and complete skill-folder taxonomy remain open. The registration workflow, registry maintenance and refresh/removal behavior, deprecation consequences, controlled tag vocabulary, and adapter mechanics remain to be specified separately.
 
+
+### Risk classification for externally sourced skills
+
+Externally sourced skill candidates are evaluated using the approved four-level risk classification:
+
+- **Level 1 — Low:** explanatory, reference, or documentation guidance.
+- **Level 2 — Moderate:** engineering guidance or normally reviewable/reversible changes.
+- **Level 3 — High:** operations materially affecting projects, environments, or data.
+- **Level 4 — Critical:** potentially severe, widespread, difficult-to-reverse, or security-sensitive operations.
+
+Classification considers capability, privilege, impact, reversibility, exposure, and failure potential. The highest applicable risk determines the level. Insufficient evidence temporarily escalates the candidate to the higher plausible level. Reviewers record an evidence-based rationale and reassess after material changes. The author must not be the sole validator of a Level 3 or Level 4 skill.
+
+**Risk level and execution authorization are separate.** Classification determines review scrutiny; it does not authorize the skill to perform operations. Every level retains baseline evaluation and the established provenance, licensing, compatibility, validation, and registration requirements. Detailed thresholds, scoring, per-level evidence/review requirements, reviewer roles, and tooling remain to be specified.
+
 ## 8. Consuming-project boundary and distribution
 
 The framework is maintained in its own repository and is intended to be distributed through a template-plus-Git-submodule approach.
