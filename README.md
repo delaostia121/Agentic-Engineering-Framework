@@ -22,7 +22,7 @@ If implementation content conflicts with an established design decision, do not 
 - **Agent independence:** Claude Code is the initial development environment, while portability to Codex and other agents remains foundational.
 - **Semantic Versioning:** framework evolution follows MAJOR.MINOR.PATCH, with compatibility contracts defined before release.
 - **Practical rigor and simplicity:** require evidence, traceability, appropriate verification, and continuity, while using the simplest practical controls that meet actual requirements and risks.
-- **Policy boundaries:** applicable mandatory external requirements, Framework Core/non-negotiables, framework governance, and mandatory organization/project restrictions take precedence over future user-level configuration, task instructions, and agent discretion. User-level configuration is not part of the initial active configuration stack and cannot weaken higher-level restrictions.
+- **Policy boundaries:** applicable mandatory external requirements, Framework Core/non-negotiables, framework governance, and mandatory organization/project restrictions take precedence over future user-level configuration, task instructions, and agent discretion. User-level configuration is not part of the initial active configuration stack and cannot weaken higher-level restrictions. The framework distinguishes named rule-protection classes from one four-level operational-risk scale and supports both multi-person governance and Single-Owner Mode for genuinely solo-owned projects.
 - **Consumer boundaries:** project-specific configuration and operational state belong to consuming projects, not inside this repository when included as a Git submodule.
 
 ## License
