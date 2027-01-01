@@ -62,10 +62,14 @@ The first consuming project may be used to validate the framework, but its parti
 4. **Portability:** canonical rules and capabilities do not depend on one agent platform.
 5. **Controlled evolution:** changes are versioned, compatibility is explicit, and migrations are deliberate.
 6. **Project independence:** consuming projects own their context, requirements, decisions, configuration, and operational state.
-7. **Practical engineering:** practices are applied when they provide value; rigor must not become unnecessary ceremony.
+7. **Simplicity and proportionality:** use the simplest practical mechanisms that meet actual requirements and risks; add complexity only when justified, and avoid unnecessary bureaucracy, duplicated controls, premature abstractions, speculative implementation, and disproportionate maintenance burden.
 8. **Extensibility:** modules, profiles, adapters, and future variations can evolve around stable core contracts.
 9. **Traceability and continuity:** important requirements and decisions connect to implementation, verification, progress, and handoffs.
 10. **Evidence-based reporting:** agents distinguish verified facts from assumptions and never claim unperformed or unsuccessful verification as successful.
+
+Simplicity and proportionality apply across the framework as a cross-cutting engineering principle; they do not add another responsibility to Framework Core. Use the simplest practical mechanism that adequately satisfies demonstrated requirements and risks. Increase complexity only when concrete risks, requirements, or observed limitations justify it. Do not use simplicity as a reason to weaken essential security or mandatory protections. Keep designs usable for people with limited infrastructure or agent capabilities.
+
+A lightweight design aid is to ask: (1) What actual problem does this solve? (2) Is it necessary now? (3) Is there a simpler solution? (4) What maintenance burden does it introduce? (5) What evidence would justify expanding it later? These questions guide design and implementation reviews; they are not a mandatory form or approval gate for every change.
 
 ## 4. Conceptual model
 
