@@ -177,7 +177,7 @@ Externally sourced skill candidates are evaluated using the approved four-level 
 
 Classification considers capability, privilege, impact, reversibility, exposure, and failure potential. The highest applicable risk determines the level. Insufficient evidence temporarily escalates the candidate to the higher plausible level. Reviewers record an evidence-based rationale and reassess after material changes. The author must not be the sole validator of a Level 3 or Level 4 skill.
 
-**Risk level and execution authorization are separate.** Classification determines review scrutiny; it does not authorize the skill to perform operations. Every level retains baseline evaluation and the established provenance, licensing, compatibility, validation, and registration requirements. Detailed thresholds, scoring, per-level evidence/review requirements, reviewer roles, and tooling remain to be specified.
+**Risk level and execution authorization are separate.** Classification determines review scrutiny; it does not authorize the skill to perform operations. The initial classification procedure uses concrete criteria and examples plus mandatory escalation triggers. Weighted scoring is excluded initially because it can dilute severe risks, create false precision, and be manipulated; it may be reconsidered only through a separately reviewed future revision and must never override mandatory triggers. Every level retains baseline evaluation and the established provenance, licensing, compatibility, validation, and registration requirements. Detailed thresholds, precise trigger definitions, per-level evidence/review requirements, reviewer roles, and tooling remain to be specified.
 
 ## 8. Consuming-project boundary and distribution
 
