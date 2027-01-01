@@ -89,29 +89,44 @@ The framework separates the following concepts:
 
 These concepts are related but not interchangeable. In particular, a skill is not itself a governance authority, a workflow does not override the core, and an adapter translates framework behavior rather than defining a competing policy.
 
-## 5. Authority hierarchy
+## 5. Framework component relationships and instruction precedence
 
-The framework uses the following proposed and established hierarchy, from highest to lowest authority:
+### Framework component relationships
+
+The following categories describe the framework's architecture; they are not, by themselves, the full instruction-precedence chain:
 
 1. **Framework Core Constitution** — fundamental governance, mandatory agent operating rules, safety, evidence, verification, authority, and conflict-resolution requirements.
 2. **Core Engineering Standards** — shared terminology, interfaces, quality requirements, conventions, and compatibility contracts.
 3. **Modules and Engineering Practices** — optional or specialized capabilities such as Clean Architecture, DDD, SOLID, TDD, testing, refactoring, and their associated skills and workflows.
-4. **Agent Adapters** — platform-specific translations and integrations for Claude Code, Codex, and other environments.
+4. **Agent Adapters** — platform-specific translations and integrations for Claude Code, Codex, and other environments. Adapters have no independent policy authority.
 5. **Consuming Project Configuration** — project requirements, architecture decisions, constraints, and additional project instructions.
 
-This is an authority hierarchy, not necessarily an execution sequence.
+### Instruction and policy precedence — agreed high-level direction
+
+1. Applicable mandatory external requirements, including binding legal, platform, and execution-environment restrictions.
+2. Framework Core and non-negotiable protections.
+3. Framework governance policies.
+4. Mandatory organization or consuming-project restrictions.
+5. Future user-level configuration, limited to settings expressly designated user-configurable or conditionally configurable.
+6. Immediate user task instructions.
+7. Agent discretion.
+
+Lower-authority layers may strengthen restrictions but cannot weaken, disable, or reinterpret inherited higher-authority requirements. User-level configuration is a future extension, not an active initial configuration layer; it cannot change Core/non-negotiables or weaken mandatory organization/project restrictions. Any controlled exception must be for a restriction designated exception-eligible and approved by the authority responsible for that restriction. User approval does not make a Core-prohibited operation permissible.
+
+Higher precedence does not by itself authorize execution. Every operation remains subject to task authorization, permission boundaries, risk classification, and execution controls.
 
 ### Conflict-resolution principles
 
 - Higher-authority requirements take precedence over lower-authority instructions.
 - No skill, workflow, module, adapter, or agent can grant itself higher authority.
 - An adapter must preserve the meaning and force of canonical framework requirements; it must not weaken or silently reinterpret them.
-- A consuming project may add constraints and stronger requirements, but may not silently remove mandatory core protections.
+- A consuming project may add constraints and stronger requirements, but may not silently remove mandatory higher-level protections.
+- Lower-authority configuration may add restrictions but cannot weaken inherited mandatory restrictions.
 - Conflicts must be identified and surfaced rather than resolved through arbitrary interpretation.
 - Material conflicts at the same authority level require clarification from the appropriate decision owner.
 - Canonical authority rules must be defined centrally and referenced by other components rather than copied inconsistently.
 
-The detailed constitution and exact precedence mechanics are not yet fully specified. This document does not invent those missing mechanics.
+The high-level precedence direction is agreed; detailed conflict, identity, exception-enforcement, and operational contracts remain to be specified.
 
 ## 6. Core and extension boundaries
 
@@ -286,7 +301,14 @@ The initial standard classifies skills using concrete criteria and examples plus
 
 **Mandatory Trigger 3 — Arbitrary code and command execution:** execution capabilities that can materially affect a project or environment require at least Level 3 — High. Unrestricted or broadly privileged execution, system-wide/administrative control, remote execution across multiple machines, or capability to compromise critical infrastructure requires Level 4 — Critical. Bounded execution in a controlled project environment remains Level 3 and does not automatically become Level 4; ordinary terminal use alone does not automatically trigger Level 4. Explanatory material that does not enable or direct execution is classified according to its actual capabilities and other applicable criteria.
 
+**Trigger 3 execution safeguards:** initial controlled execution combines an explicitly authorized environment with task-limited permissions. A pre-execution declaration must identify the environment and its type, accessible resources, permissions, external connectivity, enforcement mechanisms, verification status, and known limitations. Manual declarations are allowed when automation is unavailable, but agents cannot self-certify their claims as independently verified. Material environment/permission/resource/enforcement changes require revalidation before affected execution continues, and periodic revalidation is also required. If controls are insufficient, deny high-risk operations that require missing or unverified controls; lower-risk work may proceed only when explicitly bounded, its limitations and risks are disclosed, and residual risk is acceptable. Initial-operation authorization is the current model: reasonably related subsequent operations may be covered, but material changes in risk, capability, resources, data exposure, external interaction, destructive potential, persistence, or consequences require reassessment and, where necessary, renewed authorization. Explicit execution-scope authorization remains a future direction. User approval cannot override the Core or non-negotiable restrictions.
+
+
+
 **Mandatory Trigger 4 — Sensitive data access and disclosure:** capabilities enabling access to, processing of, or transmission of sensitive information in a way that materially exposes protected data require at least Level 3 — High. Bulk extraction, unauthorized disclosure, exposure of highly sensitive or regulated information, or transmission capable of causing widespread or severe harm requires Level 4 — Critical. Bounded authorized access with defined data-handling restrictions is Level 3 and does not automatically become Level 4. Explanatory material that does not enable sensitive-data access or disclosure is classified according to its actual capabilities and other applicable criteria.
+
+**Trigger 4 data safeguards:** apply task-scoped minimum access (only the narrowest practical access necessary for the authorized task; prefer specific resources and read-only permissions), purpose-limited processing (use information only for the authorized purpose), and disclosure limitation (do not expose or transmit information beyond authorized recipients, destination, purpose, and scope). External transmission remains subject to Trigger 5's default-deny safeguard. Broader access requires justification and appropriate authorization.
+
 
 These are mandatory minimum classifications; the highest applicable risk classification governs. Classification determines review scrutiny and does not itself grant execution authorization.
 
