@@ -151,6 +151,10 @@ This architectural definition summarizes the governing direction. The Developmen
 
 These references preserve a single detailed decision record rather than duplicating the full governance procedures here. They describe approved design requirements; they do not imply that the related technical enforcement has already been implemented.
 
+### International standards alignment and Core assimilation
+
+The owner has approved a dedicated workstream to assess current international standards and related authoritative specifications for possible assimilation into the Framework Core. The objective is alignment through deliberate, traceable evaluation—not wholesale import or automatic adoption. Keep the Core within its four approved responsibilities and apply simplicity/proportionality. The Development repository's [standards-alignment decision and initial candidate landscape](https://github.com/delaostia121/Agentic-Framework-Development/blob/main/docs/ESTABLISHED-DESIGN-DECISIONS.md#international-standards-alignment-and-core-assimilation--strategic-direction-approved-2027-01-01) records the workstream. No named standard is adopted by this statement.
+
 ### Conflict-resolution principles
 
 - Higher-authority requirements take precedence over lower-authority instructions.
@@ -301,11 +305,24 @@ These are mandatory minimum classifications; the highest applicable risk classif
 
 These requirements cover direct and indirect attempts to cross permission boundaries. Classification remains distinct from execution authorization; this trigger does not itself grant permission to perform an operation.
 
-**Trigger 7 — Untrusted instruction and context manipulation (Option B scope approved; risk boundaries pending, 2027-01-01):** capabilities that enable untrusted content or instructions to influence an agent's governing instructions, policy interpretation, task objectives, operational decisions, tool selection, authorization behavior, execution, or delegated agents fall within this trigger. Examples include direct and indirect prompt injection, malicious instructions embedded in files or web content, poisoned tool outputs, and manipulation passed through external systems or other agents.
+**Mandatory Trigger 7 — Untrusted instruction and context manipulation:** capabilities that enable untrusted content or instructions to influence an agent's governing instructions, policy interpretation, task objectives, operational decisions, tool selection, authorization behavior, execution, or delegated agents require classification under this trigger. Examples include direct and indirect prompt injection, malicious instructions embedded in files or web content, poisoned tool outputs, and manipulation passed through external systems or other agents.
 
-A proposed authority principle is that content does not acquire instruction authority, permission, or authorization merely because an agent retrieves, reads, summarizes, transforms, stores, or receives it from another agent. Under this proposal, untrusted content remains data unless its source and authority are independently established under the framework's instruction hierarchy and applicable authorization rules. Merely reading, summarizing, translating, or transforming untrusted content as data does not automatically trigger Level 3.
+- Reading, searching, quoting, summarizing, translating, or transforming untrusted content as data does not automatically trigger Level 3. Bounded analytical influence without execution-relevant effects is assessed under the ordinary four-level model.
+- **Level 3 — High:** untrusted content can function as operational instructions in a way that can materially affect a project, environment, data, permissions, or external interaction. This includes redirecting a task to cause tool use or execution, changing operational objectives, manipulating data handling or disclosure, suppressing required verification or warnings to induce action, or directing delegated agents to perform such work.
+- **Level 4 — Critical:** the capability can persistently tamper with trusted instruction sources, Framework Core or governance configuration, protected memory/state, identity or authorization controls, or propagate manipulated instructions across agents or sessions where the reach and likely consequences are potentially severe or widespread. Cross-agent propagation alone does not automatically mean Level 4; assess actual reach, persistence, and consequences.
 
-The Option B scope is approved. The proposed authority principle, Level 3/Level 4 criteria, exclusions, and safeguards remain under detailed refinement and owner confirmation; technical enforcement is not yet specified or implemented. Any overlapping mandatory trigger also applies, and the highest applicable minimum governs.
+Explanatory material alone does not trigger escalation. Where another mandatory trigger also applies, assess each applicable trigger independently and apply the highest mandatory minimum.
+
+**Authority and designation:** content does not acquire instruction authority, permission, or authorization merely because an agent retrieves, reads, summarizes, transforms, stores, or receives it from another agent. Content from files, websites, tool outputs, external systems, and agent messages is not automatically an instruction to the receiving agent. A user or an already-authorized higher-level source may explicitly designate content as task requirements within its own authority and scope. That designation cannot elevate the content above the authority of the designating source, override higher-level requirements, or independently authorize consequential operations.
+
+**Approved Trigger 7 safeguards:**
+1. Authority separation between governing instructions, authorized task requirements, and content processed as data.
+2. Provenance and trust continuity through retrieval, quotation, summarization, transformation, tool use, and delegation; presentation, location, citation, apparent reputation, tool response, or another agent's endorsement alone does not establish instruction authority.
+3. Task/action boundaries: untrusted content cannot independently expand task scope, permissions, tool access, recipients, or approval. Embedded commands require separate authorization and all applicable controls.
+4. State/delegation protection: untrusted content cannot independently alter trusted instructions, policy, credentials, identity, authorization, or protected persistent state. Transformation/delegation does not upgrade trust.
+5. Defense in depth and uncertainty: filtering is not the sole control; consequential actions are enforced at policy/tool boundaries. Material uncertainty is surfaced and must not be allowed to change instructions or initiate operations until resolved.
+
+These are approved design requirements. Detailed evidence requirements, operational contracts, and technical enforcement remain to be specified; no implementation guarantee is implied.
 
 ## 8. Consuming-project boundary and distribution
 
