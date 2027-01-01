@@ -139,6 +139,18 @@ The Level 4 unanimous exception approval in multi-person governance mode is dist
 
 
 
+### Related approved governance and security baselines
+
+This architectural definition summarizes the governing direction. The Development repository's [Established Design Decisions](https://github.com/delaostia121/Agentic-Framework-Development/blob/main/docs/ESTABLISHED-DESIGN-DECISIONS.md) remains the detailed design record for the following approved requirements:
+
+- **Actor identity, credentials, and delegation:** [configuration actor identity and delegation](https://github.com/delaostia121/Agentic-Framework-Development/blob/main/docs/ESTABLISHED-DESIGN-DECISIONS.md#configuration-actor-identity-and-delegation-agreed-2026-12-31), [hybrid credential management](https://github.com/delaostia121/Agentic-Framework-Development/blob/main/docs/ESTABLISHED-DESIGN-DECISIONS.md#hybrid-credential-management-agreed-2026-12-31), and [session credential renewal and risk-derived authorization](https://github.com/delaostia121/Agentic-Framework-Development/blob/main/docs/ESTABLISHED-DESIGN-DECISIONS.md#session-credential-renewal-and-risk-derived-authorization).
+- **Configuration safety:** [restricted-setting overrides, schema-directed merge semantics, protected configuration history, and the B/C isolation boundary for audit records](https://github.com/delaostia121/Agentic-Framework-Development/blob/main/docs/ESTABLISHED-DESIGN-DECISIONS.md#configuration-and-customization).
+- **Maintainer misconduct and independent review:** [investigation initiation](https://github.com/delaostia121/Agentic-Framework-Development/blob/main/docs/ESTABLISHED-DESIGN-DECISIONS.md#investigation-initiation-for-suspected-maintainer-misconduct-agreed-2027-01-01), [separation of investigation and final determination](https://github.com/delaostia121/Agentic-Framework-Development/blob/main/docs/ESTABLISHED-DESIGN-DECISIONS.md#separation-of-investigation-and-final-determination-agreed-2027-01-01), and [independent decision-panel safeguards](https://github.com/delaostia121/Agentic-Framework-Development/blob/main/docs/ESTABLISHED-DESIGN-DECISIONS.md#independent-decision-panel--quorum-and-anti-stalling-safeguards-2027-01-01).
+- **Intellectual property:** [the Absolute protection separating IP ownership from governance authority](https://github.com/delaostia121/Agentic-Framework-Development/blob/main/docs/ESTABLISHED-DESIGN-DECISIONS.md#intellectual-property-protection-and-separation-from-governance-authority).
+- **Third-party skill material:** [the approved per-skill provenance and THIRD-PARTY-NOTICES.md requirements](https://github.com/delaostia121/Agentic-Framework-Development/blob/main/docs/ESTABLISHED-DESIGN-DECISIONS.md#skill-metadata-and-third-party-provenance--2027-01-01).
+
+These references preserve a single detailed decision record rather than duplicating the full governance procedures here. They describe approved design requirements; they do not imply that the related technical enforcement has already been implemented.
+
 ### Conflict-resolution principles
 
 - Higher-authority requirements take precedence over lower-authority instructions.
@@ -202,12 +214,45 @@ skills:
   java-unit-testing:
     manifest: "skills/java/testing/skill.yaml"
     status: "active"
+  clean-architecture:
+    manifest: "skills/architecture/clean-architecture/skill.yaml"
+    status: "deprecated"
 ```
 
-The example is illustrative, not an approved directory layout or actual registered skill. The `skills` mapping is keyed by skill ID; each entry contains only a manifest path relative to the framework root and a lifecycle status. The initial statuses are `active` and `deprecated`. Presence in the registry means registered, and the mapping key must match the referenced manifest's `id`. Registry validation checks the supported schema version, unique IDs including duplicate YAML mapping keys, manifest resolution, ID agreement, recognized status, and discovery/registry reconciliation.
+Both entries are illustrative examples, not approved directory layouts or actual registered skills. They demonstrate the active and deprecated lifecycle values. The `skills` mapping is keyed by skill ID; each entry contains only a manifest path relative to the framework root and a lifecycle status. The initial statuses are `active` and `deprecated`. Presence in the registry means registered, and the mapping key must match the referenced manifest's `id`. Registry validation checks the supported schema version, unique IDs including duplicate YAML mapping keys, manifest resolution, ID agreement, recognized status, and discovery/registry reconciliation.
 
 The registry does not duplicate manifest metadata or control project activation. The schema is approved as a design contract, but no executable registry file or runtime behavior is implemented by this document. The registry file location is approved as `registry/skills.yaml` in a dedicated directory at the framework root. Recursive discovery within explicitly approved roots is also approved; the exact root paths and complete skill-folder taxonomy remain open. The registration workflow, registry maintenance and refresh/removal behavior, deprecation consequences, controlled tag vocabulary, and adapter mechanics remain to be specified separately.
 
+
+
+### Central skill registry location
+
+The approved registry path is `registry/skills.yaml`, in a dedicated `registry/` directory at the framework root. This separates the central inventory from skill content and skill discovery directories. Registry manifest references are relative to the framework root.
+
+The hybrid skill organization remains in effect: tags provide multi-dimensional classification, folders provide physical organization, modules group related capabilities, profiles/project configuration determine availability, and enabled skills load on demand. Discovery recursively searches beneath explicitly approved skill roots; nested skill directories do not need separate root registration. The exact root paths, full skill-folder taxonomy, and controlled tag vocabulary remain to be specified.
+
+This path decision does not create the registry file or implement discovery/loading behavior.
+
+### Central framework configuration location
+
+The approved location for framework-owned central configuration is `config/framework.yaml` at the framework repository root. This is the central source for approved framework skill discovery roots and is distinct from the consuming project's own configuration, which remains outside the framework submodule. The suggested consuming-project path `.agents/config/framework.yaml` remains a recommendation, not an approved path contract.
+
+This decision establishes the framework-owned file location only. The file has not been created. Its YAML key/schema, JSON Schema, concrete discovery-root values, path validation rules, and interaction with framework defaults → selected profile → consuming-project configuration remain to be specified.
+
+### Initial skill-discovery configuration design
+
+The owner approved the initial configuration organization as:
+
+```yaml
+schema_version: "1.0"
+
+skills:
+  discovery:
+    roots:
+      - "skills"
+```
+
+The key structure `skills.discovery.roots` is approved; the example path `skills` is illustrative and is not an approved concrete discovery root. The approved path guardrails and remaining open details are recorded in the Development repository's Established Design Decisions. In particular, no concrete discovery root, full skill-folder taxonomy, complete JSON Schema, or runtime behavior is created by this architectural document.
 
 ### Risk classification for externally sourced skills and operations
 
@@ -221,6 +266,40 @@ The framework uses one four-level operational-risk classification, separate from
 Classification considers six dimensions: **capability**, **privilege**, **impact**, **reversibility**, **exposure**, and **failure potential**. Scope is considered within impact and exposure, not as a seventh dimension. The highest applicable risk and mandatory escalation trigger govern. Insufficient evidence temporarily raises the assessment to the higher plausible level until uncertainty is resolved; notify the user before an uncertain operation proceeds. Record an evidence-based rationale and reassess after material changes.
 
 Risk classification determines review scrutiny and applicable controls; it does not authorize execution. Every level retains baseline evaluation and provenance, licensing, compatibility, validation, and registration requirements. Weighted risk scoring is excluded from the initial standard because it can dilute severe risks, create false precision, and be manipulated.
+
+
+### Initial mandatory skill-risk escalation triggers — approved 2027-01-01
+
+The initial standard classifies skills using concrete criteria and examples plus mandatory escalation triggers. Weighted risk scoring is not part of the initial standard. Any future scoring proposal requires separate review and must never override a mandatory escalation trigger.
+
+**Mandatory Trigger 1 — Credential and secret access:** actual capabilities to access, retrieve, manage, or transmit credentials/authentication secrets require at least Level 3 — High. Broad administrative privileges, production-critical secrets, cross-system credentials, or deliberate unauthorized acquisition require Level 4 — Critical. Explanatory material alone does not automatically trigger escalation.
+
+**Mandatory Trigger 2 — Destructive or irreversible operations:** capabilities enabling or directing significant destructive operations require at least Level 3 — High. Production-system or critical-data destruction, multi-system impact, or lack of reliable recovery requires Level 4 — Critical. Explanatory material alone does not automatically trigger escalation.
+
+**Mandatory Trigger 3 — Arbitrary code and command execution:** execution capabilities that can materially affect a project or environment require at least Level 3 — High. Unrestricted or broadly privileged execution, system-wide/administrative control, remote execution across multiple machines, or capability to compromise critical infrastructure requires Level 4 — Critical. Bounded execution in a controlled project environment remains Level 3 and does not automatically become Level 4; ordinary terminal use alone does not automatically trigger Level 4. Explanatory material that does not enable or direct execution is classified according to its actual capabilities and other applicable criteria.
+
+**Trigger 3 execution safeguards:** initial controlled execution combines an explicitly authorized environment with task-limited permissions. A pre-execution declaration must identify the environment and its type, accessible resources, permissions, external connectivity, enforcement mechanisms, verification status, and known limitations. Manual declarations are allowed when automation is unavailable, but agents cannot self-certify their claims as independently verified. Material environment/permission/resource/enforcement changes require revalidation before affected execution continues, and periodic revalidation is also required. If controls are insufficient, deny high-risk operations that require missing or unverified controls; lower-risk work may proceed only when explicitly bounded, its limitations and risks are disclosed, and residual risk is acceptable. Initial-operation authorization is the current model: reasonably related subsequent operations may be covered, but material changes in risk, capability, resources, data exposure, external interaction, destructive potential, persistence, or consequences require reassessment and, where necessary, renewed authorization. Explicit execution-scope authorization remains a future direction. User approval cannot override the Core or non-negotiable restrictions.
+
+
+
+**Mandatory Trigger 4 — Sensitive data access and disclosure:** capabilities enabling access to, processing of, or transmission of sensitive information in a way that materially exposes protected data require at least Level 3 — High. Bulk extraction, unauthorized disclosure, exposure of highly sensitive or regulated information, or transmission capable of causing widespread or severe harm requires Level 4 — Critical. Bounded authorized access with defined data-handling restrictions is Level 3 and does not automatically become Level 4. Explanatory material that does not enable sensitive-data access or disclosure is classified according to its actual capabilities and other applicable criteria.
+
+**Trigger 4 data safeguards:** apply task-scoped minimum access (only the narrowest practical access necessary for the authorized task; prefer specific resources and read-only permissions), purpose-limited processing (use information only for the authorized purpose), and disclosure limitation (do not expose or transmit information beyond authorized recipients, destination, purpose, and scope). External transmission remains subject to Trigger 5's default-deny safeguard. Broader access requires justification and appropriate authorization.
+
+
+These are mandatory minimum classifications; the highest applicable risk classification governs. Classification determines review scrutiny and does not itself grant execution authorization.
+
+
+**Mandatory Trigger 5 — Network communication and external system interaction:** network activity that can materially expose data, modify external systems, or perform remote operations requires at least Level 3 — High. Broad or privileged remote access, potential bulk data exfiltration, sensitive data sent to untrusted endpoints, or remote operations capable of compromising critical infrastructure or multiple systems requires Level 4 — Critical. Retrieving publicly available information from a trusted source does not automatically trigger Level 3.
+
+**Associated execution safeguard:** External communication is denied by default unless its destination, purpose, data exposure, and authorization have been established. This safeguard is separate from classification; exact enforcement and authorization mechanisms remain to be specified.
+
+
+**Mandatory Trigger 6 — Privilege escalation and permission boundary violations:** capabilities enabling direct or indirect attempts to obtain or exercise permissions beyond task authorization require at least Level 3 — High. This includes escalation through another agent, tool, workflow, plugin, adapter, or chained operation. Compromise of root/administrator-equivalent authority, central framework authorization, persistent unauthorized privileged access, multiple security boundaries, or critical infrastructure requires Level 4 — Critical. An attempted bypass is not automatically Level 4; classification reflects actual capability and potential consequences.
+
+**Delegation safeguards:** delegation is permitted only where authorized responsibilities overlap and the specific operation is within the approved delegation scope. Delegation cannot amplify authority beyond what the delegator may exercise; only explicitly delegated task permissions transfer; and delegated authority cannot be passed onward to evade the original authorization boundary. The receiving agent must independently respect applicable authorization and permission boundaries.
+
+These requirements cover direct and indirect attempts to cross permission boundaries. Classification remains distinct from execution authorization; this trigger does not itself grant permission to perform an operation.
 
 ## 8. Consuming-project boundary and distribution
 
@@ -280,70 +359,4 @@ This definition establishes the architectural baseline. It is expected to be exp
 - Validation and conformance testing.
 - Continuity, progress tracking, and handoff.
 
-These specifications should refine this definition without contradicting the established design record. Any material change to an established decision must be recorded in the Development repository.
-
-
-
-## Central skill registry location
-
-The approved registry path is `registry/skills.yaml`, in a dedicated `registry/` directory at the framework root. This separates the central inventory from skill content and skill discovery directories. Registry manifest references are relative to the framework root.
-
-The hybrid skill organization remains in effect: tags provide multi-dimensional classification, folders provide physical organization, modules group related capabilities, profiles/project configuration determine availability, and enabled skills load on demand. Discovery recursively searches beneath explicitly approved skill roots; nested skill directories do not need separate root registration. The exact root paths, full skill-folder taxonomy, and controlled tag vocabulary remain to be specified.
-
-This path decision does not create the registry file or implement discovery/loading behavior.
-
-
-## Central framework configuration location
-
-The approved location for framework-owned central configuration is `config/framework.yaml` at the framework repository root. This is the central source for approved framework skill discovery roots and is distinct from the consuming project's own configuration, which remains outside the framework submodule. The suggested consuming-project path `.agents/config/framework.yaml` remains a recommendation, not an approved path contract.
-
-This decision establishes the framework-owned file location only. The file has not been created. Its YAML key/schema, JSON Schema, concrete discovery-root values, path validation rules, and interaction with framework defaults → selected profile → consuming-project configuration remain to be specified.
-
-
-## Initial skill-discovery configuration design
-
-The owner approved the initial configuration organization as:
-
-```yaml
-schema_version: "1.0"
-
-skills:
-  discovery:
-    roots:
-      - "skills"
-```
-
-The key structure `skills.discovery.roots` is approved; the example path `skills` is illustrative and is not an approved concrete discovery root. The approved path guardrails and remaining open details are recorded in the Development repository's Established Design Decisions. In particular, no concrete discovery root, full skill-folder taxonomy, complete JSON Schema, or runtime behavior is created by this architectural document.
-
-## Initial skill-risk classification — approved mandatory triggers (2027-01-01)
-
-The initial standard classifies skills using concrete criteria and examples plus mandatory escalation triggers. Weighted risk scoring is not part of the initial standard. Any future scoring proposal requires separate review and must never override a mandatory escalation trigger.
-
-**Mandatory Trigger 1 — Credential and secret access:** actual capabilities to access, retrieve, manage, or transmit credentials/authentication secrets require at least Level 3 — High. Broad administrative privileges, production-critical secrets, cross-system credentials, or deliberate unauthorized acquisition require Level 4 — Critical. Explanatory material alone does not automatically trigger escalation.
-
-**Mandatory Trigger 2 — Destructive or irreversible operations:** capabilities enabling or directing significant destructive operations require at least Level 3 — High. Production-system or critical-data destruction, multi-system impact, or lack of reliable recovery requires Level 4 — Critical. Explanatory material alone does not automatically trigger escalation.
-
-**Mandatory Trigger 3 — Arbitrary code and command execution:** execution capabilities that can materially affect a project or environment require at least Level 3 — High. Unrestricted or broadly privileged execution, system-wide/administrative control, remote execution across multiple machines, or capability to compromise critical infrastructure requires Level 4 — Critical. Bounded execution in a controlled project environment remains Level 3 and does not automatically become Level 4; ordinary terminal use alone does not automatically trigger Level 4. Explanatory material that does not enable or direct execution is classified according to its actual capabilities and other applicable criteria.
-
-**Trigger 3 execution safeguards:** initial controlled execution combines an explicitly authorized environment with task-limited permissions. A pre-execution declaration must identify the environment and its type, accessible resources, permissions, external connectivity, enforcement mechanisms, verification status, and known limitations. Manual declarations are allowed when automation is unavailable, but agents cannot self-certify their claims as independently verified. Material environment/permission/resource/enforcement changes require revalidation before affected execution continues, and periodic revalidation is also required. If controls are insufficient, deny high-risk operations that require missing or unverified controls; lower-risk work may proceed only when explicitly bounded, its limitations and risks are disclosed, and residual risk is acceptable. Initial-operation authorization is the current model: reasonably related subsequent operations may be covered, but material changes in risk, capability, resources, data exposure, external interaction, destructive potential, persistence, or consequences require reassessment and, where necessary, renewed authorization. Explicit execution-scope authorization remains a future direction. User approval cannot override the Core or non-negotiable restrictions.
-
-
-
-**Mandatory Trigger 4 — Sensitive data access and disclosure:** capabilities enabling access to, processing of, or transmission of sensitive information in a way that materially exposes protected data require at least Level 3 — High. Bulk extraction, unauthorized disclosure, exposure of highly sensitive or regulated information, or transmission capable of causing widespread or severe harm requires Level 4 — Critical. Bounded authorized access with defined data-handling restrictions is Level 3 and does not automatically become Level 4. Explanatory material that does not enable sensitive-data access or disclosure is classified according to its actual capabilities and other applicable criteria.
-
-**Trigger 4 data safeguards:** apply task-scoped minimum access (only the narrowest practical access necessary for the authorized task; prefer specific resources and read-only permissions), purpose-limited processing (use information only for the authorized purpose), and disclosure limitation (do not expose or transmit information beyond authorized recipients, destination, purpose, and scope). External transmission remains subject to Trigger 5's default-deny safeguard. Broader access requires justification and appropriate authorization.
-
-
-These are mandatory minimum classifications; the highest applicable risk classification governs. Classification determines review scrutiny and does not itself grant execution authorization.
-
-
-**Mandatory Trigger 5 — Network communication and external system interaction:** network activity that can materially expose data, modify external systems, or perform remote operations requires at least Level 3 — High. Broad or privileged remote access, potential bulk data exfiltration, sensitive data sent to untrusted endpoints, or remote operations capable of compromising critical infrastructure or multiple systems requires Level 4 — Critical. Retrieving publicly available information from a trusted source does not automatically trigger Level 3.
-
-**Associated execution safeguard:** External communication is denied by default unless its destination, purpose, data exposure, and authorization have been established. This safeguard is separate from classification; exact enforcement and authorization mechanisms remain to be specified.
-
-
-**Mandatory Trigger 6 — Privilege escalation and permission boundary violations:** capabilities enabling direct or indirect attempts to obtain or exercise permissions beyond task authorization require at least Level 3 — High. This includes escalation through another agent, tool, workflow, plugin, adapter, or chained operation. Compromise of root/administrator-equivalent authority, central framework authorization, persistent unauthorized privileged access, multiple security boundaries, or critical infrastructure requires Level 4 — Critical. An attempted bypass is not automatically Level 4; classification reflects actual capability and potential consequences.
-
-**Delegation safeguards:** delegation is permitted only where authorized responsibilities overlap and the specific operation is within the approved delegation scope. Delegation cannot amplify authority beyond what the delegator may exercise; only explicitly delegated task permissions transfer; and delegated authority cannot be passed onward to evade the original authorization boundary. The receiving agent must independently respect applicable authorization and permission boundaries.
-
-These requirements cover direct and indirect attempts to cross permission boundaries. Classification remains distinct from execution authorization; this trigger does not itself grant permission to perform an operation.
+These specificatio
