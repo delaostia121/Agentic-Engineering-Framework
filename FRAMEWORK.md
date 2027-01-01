@@ -146,7 +146,7 @@ The framework must not assume all platforms discover the same files or support t
 - **Skills** provide an actionable procedure for an agent to perform a bounded task, including inputs, constraints, outputs, and verification.
 - **Workflows** coordinate multiple activities or skills across a larger engineering process.
 
-Skills use progressive disclosure: an agent loads an enabled, relevant skill and its references when needed rather than loading the entire library into context. The approved discovery direction combines automatic discovery with explicit central registration. Discovery recursively searches only beneath explicitly approved skill discovery roots for `skill.yaml` manifests; nested skill directories do not need separate discovery-root registration. The approved roots are declared through the framework-owned central configuration file at `config/framework.yaml`, rather than hardcoded into discovery logic or independently declared by modules. Project-specific discovery-root declarations are deferred from the initial design. Directories outside approved roots, including `registry/`, are not scanned unless separately approved as roots. Discovery identifies candidates only; validation, registration, project activation, and on-demand loading remain distinct stages. The registry references each skill's manifest rather than duplicating its content; profiles and consuming-project configuration determine skill availability, and enabled skills load on demand. The exact configuration key/schema, concrete root paths, path validation, and interaction between discovery-root settings and configuration-layer precedence remain to be specified. The suggested consuming-project configuration path `.agents/config/framework.yaml` is separate and remains unapproved.
+Skills use progressive disclosure: an agent loads an enabled, relevant skill and its references when needed rather than loading the entire library into context. The approved discovery direction combines automatic discovery with explicit central registration. Discovery recursively searches only beneath explicitly approved skill discovery roots for `skill.yaml` manifests; nested skill directories do not need separate discovery-root registration. The approved roots are declared through the framework-owned central configuration file at `config/framework.yaml`, rather than hardcoded into discovery logic or independently declared by modules. Project-specific discovery-root declarations are deferred from the initial design. Directories outside approved roots, including `registry/`, are not scanned unless separately approved as roots. Discovery identifies candidates only; validation, registration, project activation, and on-demand loading remain distinct stages. The registry references each skill's manifest rather than duplicating its content; profiles and consuming-project configuration determine skill availability, and enabled skills load on demand. The initial YAML organization for discovery settings is approved as `skills.discovery.roots` in `config/framework.yaml`. Root values are explicit framework-root-relative directory paths; discovery is recursive; the manifest filename is fixed as `skill.yaml`; absolute paths, paths escaping the framework root, and wildcard/glob roots are excluded initially; duplicate roots are rejected; missing/non-directory roots produce actionable errors; and symlinks must not be followed outside the authorized boundary. Invalid configuration must not trigger a full-repository fallback. Profiles and consuming-project configuration cannot add or expand discovery roots initially. The literal root values, detailed JSON Schema constraints, canonical path/case handling, symlink enforcement, exact error format, and whether lower layers may narrow/disable roots remain to be specified. The suggested consuming-project configuration path `.agents/config/framework.yaml` is separate and remains unapproved.
 
 The approved minimal YAML registry schema is:
 
@@ -239,3 +239,19 @@ This path decision does not create the registry file or implement discovery/load
 The approved location for framework-owned central configuration is `config/framework.yaml` at the framework repository root. This is the central source for approved framework skill discovery roots and is distinct from the consuming project's own configuration, which remains outside the framework submodule. The suggested consuming-project path `.agents/config/framework.yaml` remains a recommendation, not an approved path contract.
 
 This decision establishes the framework-owned file location only. The file has not been created. Its YAML key/schema, JSON Schema, concrete discovery-root values, path validation rules, and interaction with framework defaults → selected profile → consuming-project configuration remain to be specified.
+
+
+## Initial skill-discovery configuration design
+
+The owner approved the initial configuration organization as:
+
+```yaml
+schema_version: "1.0"
+
+skills:
+  discovery:
+    roots:
+      - "skills"
+```
+
+The key structure `skills.discovery.roots` is approved; the example path `skills` is illustrative and is not an approved concrete discovery root. The approved path guardrails and remaining open details are recorded in the Development repository's Established Design Decisions. In particular, no concrete discovery root, full skill-folder taxonomy, complete JSON Schema, or runtime behavior is created by this architectural document.
