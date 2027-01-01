@@ -113,9 +113,30 @@ The following categories describe the framework's architecture; they are not, by
 
 Lower-authority layers may strengthen restrictions but cannot weaken, disable, or reinterpret inherited higher-authority requirements. User-level configuration is a future extension, not an active initial configuration layer; it cannot change Core/non-negotiables or weaken mandatory organization/project restrictions. Any controlled exception must be for a restriction designated exception-eligible and approved by the authority responsible for that restriction. User approval does not make a Core-prohibited operation permissible.
 
-Higher precedence does not by itself authorize execution. Every operation remains subject to task authorization, permission boundaries, risk classification, and execution controls.
+Higher precedence does not by itself authorize execution. Every operation remains subject to task authorization, permission boundaries, operational risk, and execution controls.
 
-For a controlled exception to an eligible restriction, the approved minimum human-approval count is one authorized approver for operational risk Levels 1–2, two independent approvers for Level 3, and three independent approvers with unanimous agreement for Level 4. Approvers must be distinct, independently authenticated people and must approve the same request; the requester cannot approve their own request, and material scope changes require renewed approval. The project owner retains a veto where project governance reserves that authority, but cannot replace required independent approvals. The mapping between these operational risk levels and the separate constitutional protection classes and earlier three-tier Level 2 exception assessment remains unresolved and must be settled before implementation.
+### Rule protection classes and operational risk
+
+The framework uses two separate classification axes:
+
+- **Rule protection class:** Absolute; Exception-controlled; or Configurable. These are named categories that determine whether a rule is runtime-non-overridable, eligible for a narrowly scoped exception, or adjustable within authority boundaries. They are not numbered risk levels.
+- **Operational risk:** Level 1 — Low; Level 2 — Moderate; Level 3 — High; or Level 4 — Critical. This determines operational scrutiny and exception-approval requirements.
+
+The approved six operational-risk dimensions are capability, privilege, impact, reversibility, exposure, and failure potential. Scope is assessed within impact and exposure, not as a seventh dimension. Apply the highest applicable level and mandatory escalation triggers; projects may raise but not lower framework-mandated minimums. Uncertainty must be surfaced and resolved or treated at the higher plausible level. Risk classification does not grant permission.
+
+### Controlled exceptions and governance modes
+
+A controlled exception is possible only for a rule explicitly designated exception-eligible and only with approval by the authority that owns that restriction. It must be narrow, justified, risk-disclosed, time-limited or completion-bound, auditable, and revocable. It cannot violate Framework Core, non-negotiable protections, or applicable mandatory external requirements. The retired three-tier exception assessment is not a separate scale; its useful safeguards are included proportionately in the shared exception request/review.
+
+**Multi-person governance mode:** minimum human approvals are one authorized approver for Levels 1–2, two independent authorized approvers for Level 3, and three independent authorized approvers with unanimity for Level 4. The project owner may count as one approver when authorized and distinct from the requester. All approvers must be separately authenticated and must approve the same request. The requester cannot approve their own request in this mode. Material changes to the approved scope require renewed approval; there is no automatic reduction in approval count when someone is unavailable or declines.
+
+**Single-Owner Mode:** a genuinely solo-owned and controlled consuming project may rely on its sole owner as the only human decision authority for exceptions to that project's own eligible restrictions at every operational risk level, including Levels 3 and 4. The owner may request and approve their own exception. This is not described as independent multi-person review. It is unavailable where co-owners, an organization, client, contract, or other higher-authority policy owns or governs the affected restriction. It cannot override Core/non-negotiables, mandatory external requirements, or another authority's restrictions; it does not lower risk, remove authentication, or waive mandatory execution controls. Material risks must be disclosed and acknowledged, and the decision must be recorded with rationale, scope, duration, safeguards, and recovery measures. Agents cannot approve or impersonate the owner. Reassess the mode if ownership or governance changes.
+
+The earlier Normal/Sensitive/High-risk labels are not a separate ordinal risk scale. Baseline session authentication remains required; sensitive data or privileged access may require additional controls; Levels 3 and 4 require verified authentication before execution plus separate operation authorization. Data sensitivity remains a contextual control condition.
+
+The Level 4 unanimous exception approval in multi-person governance mode is distinct from the majority-vote independent decision panel used for maintainer-misconduct determinations.
+
+
 
 
 ### Conflict-resolution principles
@@ -188,18 +209,18 @@ The example is illustrative, not an approved directory layout or actual register
 The registry does not duplicate manifest metadata or control project activation. The schema is approved as a design contract, but no executable registry file or runtime behavior is implemented by this document. The registry file location is approved as `registry/skills.yaml` in a dedicated directory at the framework root. Recursive discovery within explicitly approved roots is also approved; the exact root paths and complete skill-folder taxonomy remain open. The registration workflow, registry maintenance and refresh/removal behavior, deprecation consequences, controlled tag vocabulary, and adapter mechanics remain to be specified separately.
 
 
-### Risk classification for externally sourced skills
+### Risk classification for externally sourced skills and operations
 
-Externally sourced skill candidates are evaluated using the approved four-level risk classification:
+The framework uses one four-level operational-risk classification, separate from the named rule-protection classes (Absolute, Exception-controlled, Configurable):
 
-- **Level 1 — Low:** explanatory, reference, or documentation guidance.
-- **Level 2 — Moderate:** engineering guidance or normally reviewable/reversible changes.
-- **Level 3 — High:** operations materially affecting projects, environments, or data.
+- **Level 1 — Low:** explanatory, reference, or documentation guidance; limited consequences, low exposure, and generally reversible effects.
+- **Level 2 — Moderate:** engineering guidance or normally reviewable/reversible changes with bounded and manageable consequences.
+- **Level 3 — High:** operations materially affecting projects, environments, data, permissions, or security.
 - **Level 4 — Critical:** potentially severe, widespread, difficult-to-reverse, or security-sensitive operations.
 
-Classification considers capability, privilege, impact, reversibility, exposure, and failure potential. The highest applicable risk determines the level. Insufficient evidence temporarily escalates the candidate to the higher plausible level. Reviewers record an evidence-based rationale and reassess after material changes. The author must not be the sole validator of a Level 3 or Level 4 skill.
+Classification considers six dimensions: **capability**, **privilege**, **impact**, **reversibility**, **exposure**, and **failure potential**. Scope is considered within impact and exposure, not as a seventh dimension. The highest applicable risk and mandatory escalation trigger govern. Insufficient evidence temporarily raises the assessment to the higher plausible level until uncertainty is resolved; notify the user before an uncertain operation proceeds. Record an evidence-based rationale and reassess after material changes.
 
-**Risk level and execution authorization are separate.** Classification determines review scrutiny; it does not authorize the skill to perform operations. The initial classification procedure uses concrete criteria and examples plus mandatory escalation triggers. Weighted scoring is excluded initially because it can dilute severe risks, create false precision, and be manipulated; it may be reconsidered only through a separately reviewed future revision and must never override mandatory triggers. Every level retains baseline evaluation and the established provenance, licensing, compatibility, validation, and registration requirements. Detailed thresholds, precise trigger definitions, per-level evidence/review requirements, reviewer roles, and tooling remain to be specified.
+Risk classification determines review scrutiny and applicable controls; it does not authorize execution. Every level retains baseline evaluation and provenance, licensing, compatibility, validation, and registration requirements. Weighted risk scoring is excluded from the initial standard because it can dilute severe risks, create false precision, and be manipulated.
 
 ## 8. Consuming-project boundary and distribution
 
