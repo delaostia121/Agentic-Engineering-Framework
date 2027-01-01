@@ -271,3 +271,13 @@ skills:
 ```
 
 The key structure `skills.discovery.roots` is approved; the example path `skills` is illustrative and is not an approved concrete discovery root. The approved path guardrails and remaining open details are recorded in the Development repository's Established Design Decisions. In particular, no concrete discovery root, full skill-folder taxonomy, complete JSON Schema, or runtime behavior is created by this architectural document.
+
+## Initial skill-risk classification — approved mandatory triggers (2027-01-01)
+
+The initial standard classifies skills using concrete criteria and examples plus mandatory escalation triggers. Weighted risk scoring is not part of the initial standard. Any future scoring proposal requires separate review and must never override a mandatory escalation trigger.
+
+**Mandatory Trigger 1 — Credential and secret access:** actual capabilities to access, retrieve, manage, or transmit credentials/authentication secrets require at least Level 3 — High. Broad administrative privileges, production-critical secrets, cross-system credentials, or deliberate unauthorized acquisition require Level 4 — Critical. Explanatory material alone does not automatically trigger escalation.
+
+**Mandatory Trigger 2 — Destructive or irreversible operations:** capabilities enabling or directing significant destructive operations require at least Level 3 — High. Production-system or critical-data destruction, multi-system impact, or lack of reliable recovery requires Level 4 — Critical. Explanatory material alone does not automatically trigger escalation.
+
+These are mandatory minimum classifications; the highest applicable risk classification governs. Classification determines review scrutiny and does not itself grant execution authorization.
