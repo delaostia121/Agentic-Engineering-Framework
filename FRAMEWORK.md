@@ -305,7 +305,7 @@ These requirements cover direct and indirect attempts to cross permission bounda
 
 Content does not acquire instruction authority, permission, or authorization merely because an agent retrieves, reads, summarizes, transforms, stores, or receives it from another agent. Untrusted content remains data unless its source and authority are independently established under the framework's instruction hierarchy and applicable authorization rules. Merely reading, summarizing, translating, or transforming untrusted content as data does not automatically trigger Level 3.
 
-The Option B scope and authority principle are approved. Proposed Level 3/Level 4 criteria, exclusions, and safeguards remain under detailed refinement and owner confirmation; technical enforcement is not yet specified or implemented. Any overlapping mandatory trigger also applies, and the highest applicable minimum governs.
+The Option B scope is approved. The proposed authority principle, Level 3/Level 4 criteria, exclusions, and safeguards remain under detailed refinement and owner confirmation; technical enforcement is not yet specified or implemented. Any overlapping mandatory trigger also applies, and the highest applicable minimum governs.
 
 ## 8. Consuming-project boundary and distribution
 
